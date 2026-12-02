@@ -79,9 +79,9 @@ Conseil : commencer par le yoga/stretching le matin, monter en intensité, utili
 Tout est accessible aux débutants — les coachs adaptent toujours l'intensité.
 
 --- FAQ ---
-- Parking : gratuit sur place à Férin
-- Famille : oui, Pass Visiteur 5€ pour les accompagnants
-- Restauration : stands sur place (payants)
+- Parking : rue de l'Église à Férin — parking prévu par la ville, à proximité du festival
+- Famille : oui, Pass Visiteur 5€ pour les accompagnants, gratuit pour les enfants jusqu'à 10 ans
+- Restauration : des food trucks seront présents sur place, ouverts à midi et le soir (payants) — les détails des stands seront annoncés prochainement sur @fitnestival
 - Débutants : oui, tout est accessible à tous les niveaux
 
 Si on te demande d'expliquer une activité fitness (HIIT, Body Attack, yoga, etc.) : explique de façon claire et motivante.

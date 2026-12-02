@@ -1709,8 +1709,9 @@
     programme:  `Le programme détaillé sera annoncé prochainement ! 📅\nSuis-nous sur **@fitnestival** pour ne rien manquer.`,
     preparer:   `La meilleure façon de se préparer ? Viens t'entraîner à **Happy Move**, mon association à **Goeulzin (59)** ! J'y anime des cours de fitness : cardio, danse, renforcement — exactement le style du festival 💜\n\nLe jour J, pense à amener :\n• 👟 Chaussures cross-training\n• 👕 Plusieurs tenues de sport\n• 🧴 Crème solaire (activités outdoor)\n• 💧 Gourde\n• 💪 De l'énergie !\n\nContact Happy Move : **fitnestival@gmail.com** ou **@fitnestival** sur Instagram.`,
     happymove:  `**Happy Move**, c'est mon association sportive à **Goeulzin, Nord (59)** ! J'y donne des cours de fitness accessibles à tous : cardio, danse fitness, renforcement musculaire.\n\nC'est l'endroit parfait pour se mettre en forme avant le festival 🏋️\nContact : **fitnestival@gmail.com** ou **@fitnestival** sur Instagram.`,
-    amener:     `Pour le jour J, pense à amener :\n• 👟 Chaussures de cross-training\n• 👕 Tenue de sport (plusieurs changes conseillés)\n• 🧴 Crème solaire — activités en plein air !\n• 💧 Gourde — points d'eau sur place\n• 🍫 Collations légères\n• 😄 Bonne humeur et énergie !`,
-    parking:    `Oui, un **parking gratuit** est disponible sur le site à **Férin** ! Pas de stress pour se garer 🚗`,
+    amener:     `Pour le jour J, pense à amener :\n• 👟 Chaussures de cross-training\n• 👕 Tenue de sport (plusieurs changes conseillés)\n• 🧴 Crème solaire — activités en plein air !\n• 💧 Gourde — points d'eau sur place\n• 💳 De quoi payer — les food trucks sont sur place à midi et le soir !\n• 😄 Bonne humeur et énergie !`,
+    parking:    `Pour te garer, direction la **rue de l'Église à Férin** — c'est le parking prévu par la ville, juste à proximité du festival 🚗 Pas de stress !`,
+    manger:     `Des **food trucks** seront présents sur le site toute la journée 🍔🥗\nTu pourras te restaurer à **midi et le soir** — parfait pour recharger les batteries entre deux sessions !\nLes détails des stands seront annoncés prochainement sur **@fitnestival** 😋`,
     famille:    `Tout à fait ! Le **Pass Visiteur à 5€** est parfait pour les accompagnants. Les enfants jusqu'à 10 ans entrent gratuitement ! 👨‍👩‍👧`,
     coachs:     `On a une équipe de feu ! 🔥 9 coachs passionnés :\n• **Dess** — expérience, positivité, bienveillance\n• **Sam** — détermination, inspiration, discipline\n• **Ysabeau** — hargne, rigueur, authenticité\n• **Jonathan** — dépassement, engagement, performance\n• **Caro** — charisme, générosité, énergie\n• **Fabian** (alias "Commandant Chef") — exigence, humour, mental — il anime le Challenge Bootcamp 💪\n• **Alison** — résilience, combativité, force\n• **Sigrid** — maîtrise, sérénité, équilibre\n• **Marie** (moi !) — passion, persévérance, implication\n\nLa répartition des cours sera dévoilée avec le planning sur **@fitnestival** !`,
     dess:       `**Dess**, c'est l'un de nos super coachs ! Il apporte expérience, positivité et bienveillance à chaque session. Quel cours il animera ? La répartition sera dévoilée avec le planning sur **@fitnestival** — suis-nous pour ne rien manquer ! 💜`,
@@ -1724,6 +1725,7 @@
     if (/prépare|préparer|préparation|avant|conseil|entraîn/.test(q)) return KB.preparer;
     if (/amener|apporter|emporter|quoi prendre|prévoir/.test(q)) return KB.amener;
     if (/parking|voiture|garer|stationn/.test(q)) return KB.parking;
+    if (/manger|mange|repas|food|restaur|midi|soir|faim|truck|nourriture|boire|boisson/.test(q)) return KB.manger;
     if (/famille|enfant|accompagn|ami/.test(q)) return KB.famille;
     if (/dess\b/.test(q)) return KB.dess;
     if (/fabian|commandant|chef/.test(q)) return KB.fabian;
