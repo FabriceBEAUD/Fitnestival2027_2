@@ -1716,6 +1716,7 @@
     coachs:     `On a une équipe de feu ! 🔥 9 coachs passionnés :\n• **Dess** — expérience, positivité, bienveillance\n• **Sam** — détermination, inspiration, discipline\n• **Ysabeau** — hargne, rigueur, authenticité\n• **Jonathan** — dépassement, engagement, performance\n• **Caro** — charisme, générosité, énergie\n• **Fabian** (alias "Commandant Chef") — exigence, humour, mental — il anime le Challenge Bootcamp 💪\n• **Alison** — résilience, combativité, force\n• **Sigrid** — maîtrise, sérénité, équilibre\n• **Marie** (moi !) — passion, persévérance, implication\n\nLa répartition des cours sera dévoilée avec le planning sur **@fitnestival** !`,
     dess:       `**Dess**, c'est l'un de nos super coachs ! Il apporte expérience, positivité et bienveillance à chaque session. Quel cours il animera ? La répartition sera dévoilée avec le planning sur **@fitnestival** — suis-nous pour ne rien manquer ! 💜`,
     fabian:     `**Fabian**, alias le "Commandant Chef" ! 😄 Il anime le **Challenge Bootcamp** en Air'Zone avec exigence, humour et un mental d'acier. La tradition : quand il donne une consigne, on répond "Chef oui Chef !" — ça le fait rire à chaque fois. Ne rate pas son cours !`,
+    ameliorer:  `J'espère que tu as répondu à notre enquête de satisfaction après l'édition #2 ! 😊 On a lu chaque retour avec attention et tout a été pris en compte pour cette édition #3. Le FiTN'ESTiVAL, c'est aussi ça : une communauté qui grandit ensemble. Cette année, on a encore monté d'un cran — plus d'activités, plus de coachs, plus d'ambiance ! Hâte que tu découvres ça 💜`,
     default:    `Je suis **Marie**, l'organisatrice de FiTN'ESTiVAL et coach à **Happy Move Goeulzin** ! Tu peux me demander les **tarifs**, les **activités**, les **coachs**, comment se **préparer**, le **lieu** ou comment **réserver** 💜`,
   };
 
@@ -1740,6 +1741,7 @@
     if (/réserv|acheter|billet|helloasso|inscription/.test(q)) return KB.reserver;
     if (/contact|email|marie|instagram|facebook/.test(q)) return KB.contact;
     if (/programme|horaire|planning/.test(q)) return KB.programme;
+    if (/même|pareil|an dernier|l'an|édition.*(1|2|précéd)|amélio|mieux|progress|retour|avis|enquête|satisf|espère|espere/.test(q)) return KB.ameliorer;
     return KB.default;
   }
 
