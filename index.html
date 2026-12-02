@@ -1742,7 +1742,7 @@
     if (/contact|email|marie|instagram|facebook/.test(q)) return KB.contact;
     if (/programme|horaire|planning/.test(q)) return KB.programme;
     if (/même|pareil|an dernier|l'an|édition.*(1|2|précéd)|amélio|mieux|progress|retour|avis|enquête|satisf|espère|espere/.test(q)) return KB.ameliorer;
-    return KB.default;
+    return null; // Pas de réponse locale → laisser l'IA gérer
   }
 
   function toggleMarie() {
@@ -1757,6 +1757,16 @@
     showTyping();
     chatHistory.push({ role: 'user', content: text });
 
+    // D'abord : réponse locale si on a une correspondance exacte
+    const localAnswer = localReply(text);
+    if (localAnswer) {
+      chatHistory.push({ role: 'assistant', content: localAnswer });
+      removeTyping();
+      addMsg(localAnswer, 'bot');
+      return;
+    }
+
+    // Sinon : on demande à l'IA Mistral
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
@@ -1765,13 +1775,13 @@
       });
       if (!res.ok) throw new Error('api_unavailable');
       const data = await res.json();
-      const reply = data.reply || localReply(text);
+      const reply = data.reply || KB.default;
       chatHistory.push({ role: 'assistant', content: reply });
       removeTyping();
       addMsg(reply, 'bot');
     } catch (e) {
-      // Fallback local quand l'API n'est pas disponible (dev local)
-      const reply = localReply(text);
+      // L'IA est indisponible et pas de réponse locale → message honnête
+      const reply = `Bonne question ! 😊 Je n'ai pas la réponse sous la main, mais tu peux me contacter directement :\n📧 **fitnestival@gmail.com**\n📸 **@fitnestival** sur Instagram\nJe te réponds vite ! 💜`;
       chatHistory.push({ role: 'assistant', content: reply });
       removeTyping();
       addMsg(reply, 'bot');
