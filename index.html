@@ -1711,8 +1711,11 @@
     happymove:  `**Happy Move**, c'est mon association sportive à **Goeulzin, Nord (59)** ! J'y donne des cours de fitness accessibles à tous : cardio, danse fitness, renforcement musculaire.\n\nC'est l'endroit parfait pour se mettre en forme avant le festival 🏋️\nContact : **fitnestival@gmail.com** ou **@fitnestival** sur Instagram.`,
     amener:     `Pour le jour J, pense à amener :\n• 👟 Chaussures de cross-training\n• 👕 Tenue de sport (plusieurs changes conseillés)\n• 🧴 Crème solaire — activités en plein air !\n• 💧 Gourde — points d'eau sur place\n• 🍫 Collations légères\n• 😄 Bonne humeur et énergie !`,
     parking:    `Oui, un **parking gratuit** est disponible sur le site à **Férin** ! Pas de stress pour se garer 🚗`,
-    famille:    `Tout à fait ! Le **Pass Visiteur à 5€** est parfait pour les accompagnants — accès au village bien-être et à la soirée musicale. Les enfants sont les bienvenus 👨‍👩‍👧`,
-    default:    `Je suis **Marie**, l'organisatrice de FiTN'ESTiVAL et coach à **Happy Move Goeulzin** ! Tu peux me demander les **tarifs**, les **activités**, comment se **préparer**, le **lieu** ou comment **réserver** 💜`,
+    famille:    `Tout à fait ! Le **Pass Visiteur à 5€** est parfait pour les accompagnants. Les enfants jusqu'à 10 ans entrent gratuitement ! 👨‍👩‍👧`,
+    coachs:     `On a une équipe de feu ! 🔥 9 coachs passionnés :\n• **Dess** — expérience, positivité, bienveillance\n• **Sam** — détermination, inspiration, discipline\n• **Ysabeau** — hargne, rigueur, authenticité\n• **Jonathan** — dépassement, engagement, performance\n• **Caro** — charisme, générosité, énergie\n• **Fabian** (alias "Commandant Chef") — exigence, humour, mental — il anime le Challenge Bootcamp 💪\n• **Alison** — résilience, combativité, force\n• **Sigrid** — maîtrise, sérénité, équilibre\n• **Marie** (moi !) — passion, persévérance, implication\n\nLa répartition des cours sera dévoilée avec le planning sur **@fitnestival** !`,
+    dess:       `**Dess**, c'est l'un de nos super coachs ! Il apporte expérience, positivité et bienveillance à chaque session. Quel cours il animera ? La répartition sera dévoilée avec le planning sur **@fitnestival** — suis-nous pour ne rien manquer ! 💜`,
+    fabian:     `**Fabian**, alias le "Commandant Chef" ! 😄 Il anime le **Challenge Bootcamp** en Air'Zone avec exigence, humour et un mental d'acier. La tradition : quand il donne une consigne, on répond "Chef oui Chef !" — ça le fait rire à chaque fois. Ne rate pas son cours !`,
+    default:    `Je suis **Marie**, l'organisatrice de FiTN'ESTiVAL et coach à **Happy Move Goeulzin** ! Tu peux me demander les **tarifs**, les **activités**, les **coachs**, comment se **préparer**, le **lieu** ou comment **réserver** 💜`,
   };
 
   function localReply(q) {
@@ -1722,6 +1725,9 @@
     if (/amener|apporter|emporter|quoi prendre|prévoir/.test(q)) return KB.amener;
     if (/parking|voiture|garer|stationn/.test(q)) return KB.parking;
     if (/famille|enfant|accompagn|ami/.test(q)) return KB.famille;
+    if (/dess\b/.test(q)) return KB.dess;
+    if (/fabian|commandant|chef/.test(q)) return KB.fabian;
+    if (/coach|équipe|animat|qui est|présent/.test(q)) return KB.coachs;
     if (/body.?attack/.test(q)) return KB.bodyattack;
     if (/hiit/.test(q)) return KB.hiit;
     if (/yoga|pilates|méditation|stretching|flow/.test(q)) return KB.yoga;
