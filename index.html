@@ -1248,8 +1248,15 @@
     <p class="lead reveal" style="transition-delay:.1s">Des éditions précédentes — clique pour agrandir 🔍</p>
     <div class="gallery-grid">
 
-      <!-- VIDÉO AMBIANCE -->
-      <div class="gallery-item gallery-video-item" onclick="openVideoLightbox()">
+      <!-- VIDÉO AMBIANCE 2 (nouvelle, en premier) -->
+      <div class="gallery-item gallery-video-item" onclick="openVideoLightbox('img/Video_Ambiance2.mp4')">
+        <video class="gallery-video-thumb" src="img/Video_Ambiance2.mp4" muted loop playsinline preload="metadata"></video>
+        <div class="gallery-overlay"></div>
+        <div class="video-play-btn">▶</div>
+      </div>
+
+      <!-- VIDÉO AMBIANCE 1 (ancienne) -->
+      <div class="gallery-item gallery-video-item" onclick="openVideoLightbox('img/Video_Ambiance.mp4')">
         <video class="gallery-video-thumb" src="img/Video_Ambiance.mp4" muted loop playsinline preload="metadata"></video>
         <div class="gallery-overlay"></div>
         <div class="video-play-btn">▶</div>
@@ -1318,7 +1325,7 @@
 <!-- LIGHTBOX VIDÉO -->
 <div id="video-lightbox" onclick="closeVideoLightbox()">
   <button id="video-lightbox-close" onclick="closeVideoLightbox()">✕</button>
-  <video id="lightbox-video" src="img/Video_Ambiance.mp4" controls preload="none" onclick="event.stopPropagation()"></video>
+  <video id="lightbox-video" src="" controls preload="none" onclick="event.stopPropagation()"></video>
 </div>
 
 <!-- LIGHTBOX -->
@@ -1866,9 +1873,11 @@
     v.parentElement.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
   });
 
-  function openVideoLightbox() {
+  function openVideoLightbox(src) {
+    const v = document.getElementById('lightbox-video');
+    if (src) v.src = src;
     document.getElementById('video-lightbox').classList.add('open');
-    document.getElementById('lightbox-video').play();
+    v.play();
     document.body.style.overflow = 'hidden';
   }
   function closeVideoLightbox() {
